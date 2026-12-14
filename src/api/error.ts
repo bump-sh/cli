@@ -37,7 +37,7 @@ export default class APIError extends CLIError {
         }
 
         default: {
-          ;[info, exit] = APIError.genericErrorFromMessage(httpError.response?.data as Error)
+          ;[info, exit] = APIError.genericErrorFromMessage(httpError.response?.data as Error, status)
           break
         }
       }
@@ -58,8 +58,10 @@ export default class APIError extends CLIError {
     return [[genericMessage], 109]
   }
 
-  static genericErrorFromMessage(error: Error): MessagesAndExitCode {
-    return error.message ? [[error.message], 100] : [[], 100]
+  static genericErrorFromMessage(error: Error, status: number | undefined): MessagesAndExitCode {
+    const exit = status === undefined || status >= 500 ? 100 : status - 300
+
+    return [error.message ? [error.message] : [], exit]
   }
 
   static humanAttributeError(attribute: string, messages: unknown): string[] {

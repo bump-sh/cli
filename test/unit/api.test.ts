@@ -143,7 +143,7 @@ describe('BumpApi HTTP client class', () => {
         expect.fail('expected an API error')
       } catch (error) {
         const apiError = error as APIError
-        expect(apiError.oclif?.exit).to.equal(100)
+        expect(apiError.oclif?.exit).to.equal(102)
         expect(apiError.message).to.equal('You need to upgrade your subscription plan to perform this request.')
       }
     })
