@@ -138,7 +138,9 @@ ${chalk.dim('$ bump deploy FILE --mcp-server <your_mcp_server_id_or_slug> --toke
         )
       })
     } else {
-      throw new CLIError(
+      // Nothing to deploy is not an error: a CI job running on a
+      // directory without any matching file should not fail.
+      ux.warn(
         `No documentation found in ${dir} with the pattern '${filenamePattern}'.\nYou should check with the ${chalk.dim(
           '--filename-pattern',
         )} flag to select your files from your naming convention.\nIf you don't have a naming convention we can help naming your API definition files:\nTry the ${chalk.dim(
