@@ -1,0 +1,20 @@
+guides: "1.0"
+info:
+  title: Train Travel guides
+  description: Everything you need to book a train with the Train Travel API.
+tags:
+  - name: Getting started
+  - name: Bookings
+pages:
+  - title: Overview
+    content: Welcome to the Train Travel guides.
+  - title: Quickstart
+    tags:
+      - Getting started
+    content:
+      $ref: ./docs/quickstart.md
+  - title: Cancel a booking
+    tags:
+      - Bookings
+    content:
+      $ref: ./docs/cancel-a-booking.md

@@ -69,6 +69,16 @@ describe('API class', () => {
         expect(api.version).to.equal('0.1')
       })
 
+      it('parses successfully a Guides definition', async () => {
+        const api = await API.load('examples/valid/guides/guides.yml')
+        expect(api.version).to.equal('1.0')
+        expect(api.specName).to.equal('Guides')
+        expect(api.references.map((ref) => ref.location)).to.have.members([
+          ['docs', 'quickstart.md'].join(path.sep),
+          ['docs', 'cancel-a-booking.md'].join(path.sep),
+        ])
+      })
+
       it('parses successfully an Arazzo definition', async () => {
         const api = await API.load('examples/valid/arazzo/wikimedia.json')
         expect(api.version).to.equal('1.0.1')
@@ -136,6 +146,7 @@ describe('API class', () => {
         for (const [example, error] of Object.entries({
           './examples/invalid/array.yml': 'Unsupported API specification',
           './examples/invalid/asyncapi.yml': 'Unsupported API specification',
+          './examples/invalid/guides.yml': 'Unsupported API specification',
           './examples/invalid/openapi.yml': 'Unsupported API specification',
           './examples/invalid/string.yml': 'Unsupported API specification',
         })) {

@@ -16,6 +16,7 @@ import {default as nodePath} from 'node:path'
 import {Overlay} from './core/overlay.js'
 import arazzoSchemas from './core/schemas/arazzo-schemas/index.js'
 import flowerSchemas from './core/schemas/flower-schemas/index.js'
+import guidesSchemas from './core/schemas/guides-schemas/index.js'
 import openapiSchemas from './core/schemas/oas-schemas/index.js'
 
 type JSONSchema = JSONSchema4 | JSONSchema6 | JSONSchema7
@@ -36,6 +37,8 @@ class SupportedFormat {
   }
 
   static readonly flower: Record<string, JSONSchema> = flowerSchemas.schemas
+
+  static readonly guides: Record<string, JSONSchema> = guidesSchemas.schemas
 
   static readonly openapi: Record<string, JSONSchema> = openapiSchemas.schemas
 }
@@ -91,6 +94,10 @@ class API {
     return 'flower' in definition
   }
 
+  static isGuides(definition: JSONSchema4Object | JSONSchema6Object): definition is Guides {
+    return typeof definition.guides === 'string'
+  }
+
   static isOpenAPI(definition: JSONSchema4Object | JSONSchema6Object): definition is OpenAPI {
     return typeof definition.openapi === 'string' || typeof definition.swagger === 'string'
   }
@@ -104,6 +111,7 @@ class API {
       API.isArazzo(definition) ||
       API.isAsyncAPI(definition) ||
       API.isFlower(definition) ||
+      API.isGuides(definition) ||
       API.isOpenAPI(definition) ||
       API.isOpenAPIOverlay(definition)
     )
@@ -233,6 +241,10 @@ class API {
       return SupportedFormat.flower[this.versionWithoutPatch()]
     }
 
+    if (API.isGuides(definition)) {
+      return SupportedFormat.guides[this.versionWithoutPatch()]
+    }
+
     if (API.isOpenAPI(definition)) {
       return SupportedFormat.openapi[this.versionWithoutPatch()]
     }
@@ -253,6 +265,9 @@ class API {
     }
     if (API.isFlower(definition)) {
       return 'Flower'
+    }
+    if (API.isGuides(definition)) {
+      return 'Guides'
     }
     if (API.isOpenAPI(definition)) {
       return 'OpenAPI'
@@ -275,6 +290,10 @@ class API {
 
     if (API.isFlower(definition)) {
       return definition.flower
+    }
+
+    if (API.isGuides(definition)) {
+      return definition.guides
     }
 
     if (API.isOpenAPI(definition)) {
@@ -436,7 +455,7 @@ type APIReference = {
   name?: string
 }
 
-type APIDefinition = Arazzo | AsyncAPI | Flower | OpenAPI | OpenAPIOverlay
+type APIDefinition = Arazzo | AsyncAPI | Flower | Guides | OpenAPI | OpenAPIOverlay
 
 type InfoObject = {
   readonly description?: string
@@ -465,6 +484,10 @@ type AsyncAPI = {
 
 type Flower = {
   readonly flower: string
+} & JSONSchema4Object
+
+type Guides = {
+  readonly guides: string
 } & JSONSchema4Object
 
 type Arazzo = {
