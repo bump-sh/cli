@@ -180,7 +180,7 @@ export class DefinitionDirectory {
 
   public stdoutDefinitions(): void {
     if (this.definitions.length > 0) {
-      ux.stdout(chalk.underline(`We've found ${this.definitions.length} valid API definitions to deploy`))
+      ux.stdout(chalk.underline(`We've found ${this.definitions.length} valid documentation definitions to deploy`))
       ux.stdout(`└─ ${this.path}`)
       let iterations = this.definitions.length
       for (const {definition, file} of this.definitions) {

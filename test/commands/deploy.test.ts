@@ -205,7 +205,7 @@ describe('deploy subcommand', () => {
         .reply(201, {doc_public_url: 'http://localhost/doc/1'})
 
       const {stdout} = await runCommand(['deploy', 'examples/valid/', '--hub', 'my-hub'].join(' '))
-      expect(stdout).to.contain("We've found 1 valid API definitions to deploy")
+      expect(stdout.match(/We've found 1 valid documentation definitions to deploy/g)).to.have.lengthOf(1)
       expect(stdout).to.contain('   └─ bump-api.json (OpenAPI spec version 3.0.2)')
       expect(stdout).to.contain(
         'Your bump documentation...has received a new deployment which will soon be ready at:\nhttp://localhost/doc/1',
