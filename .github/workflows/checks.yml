@@ -36,7 +36,7 @@ jobs:
           key: ${{ matrix.os }}-node-${{ matrix.node_version }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
           restore-keys: |
             ${{ matrix.os }}-node-${{ matrix.node_version }}-build-${{ env.cache-name }}-
-      - uses: actions/setup-node@v3
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node_version }}
           architecture: ${{ matrix.architecture }}
