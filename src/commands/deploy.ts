@@ -34,7 +34,7 @@ ${chalk.dim('$ bump deploy FILE --doc <doc_slug> --hub <your_hub_id_or_slug> --t
     `Deploy a whole directory of ${chalk.underline('API definitions files to a hub')}
 
 ${chalk.dim('$ bump deploy DIR --filename-pattern *-{slug}-api --hub <hub_slug> --token <hub_token>')}
-We've found 2 valid API definitions to deploy
+We've found 2 valid documentation definitions to deploy
 └─ DIR
    └─ source-my-service-api.yml (OpenAPI spec version 3.1.0)
    └─ source-my-jobs-service-api.yml (AsyncAPI spec version 3.0.0)
@@ -93,12 +93,12 @@ ${chalk.dim('$ bump deploy FILE --mcp-server <your_mcp_server_id_or_slug> --toke
     await definitionDirectory.readDefinitions()
 
     await ux.action.pauseAsync(async () => {
-      definitionDirectory.stdoutDefinitions()
-
       // In “interactive” mode we ask the user if he wants to add more
       // definitions to deploy. He is thus presented a form to select
       // some files from the target directory.
       if (interactive) {
+        definitionDirectory.stdoutDefinitions()
+
         let confirm = true
         if (definitionDirectory.definitionsExists()) {
           confirm = await promptConfirm('Do you want to add more files to deploy?')
