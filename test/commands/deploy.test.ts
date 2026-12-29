@@ -26,6 +26,27 @@ describe('deploy subcommand', () => {
       expect(stdout).to.contain('http://localhost/doc/1')
     })
 
+    it('sends new version to Bump with Guides', async () => {
+      nock('https://bump.sh')
+        .post(
+          '/api/v1/versions',
+          (body) =>
+            body.documentation === 'my-guides' &&
+            body.definition.startsWith('guides: "1.0"') &&
+            body.references.length === 2,
+        )
+        .reply(201, {doc_public_url: 'http://localhost/doc/1'})
+
+      const {stderr, stdout} = await runCommand(
+        ['deploy', 'examples/valid/guides/guides.yml', '--doc', 'my-guides'].join(' '),
+      )
+      expect(stderr).to.contain("Let's deploy on Bump.sh... done\n")
+      expect(stdout).to.contain(
+        'Your my-guides documentation...has received a new deployment which will soon be ready at:',
+      )
+      expect(stdout).to.contain('http://localhost/doc/1')
+    })
+
     it('sends new version to Bump', async () => {
       nock('https://bump.sh')
         .post('/api/v1/versions', (body) => body.documentation === 'coucou' && !body.branch_name)
