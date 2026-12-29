@@ -9,12 +9,12 @@
   <a href="https://bump.sh/users/sign_up">Sign up</a>
 </p>
 
-The Bump.sh CLI is used to interact with API documentation, hubs and workflows hosted on Bump.sh from your choice of popular API description formats: OpenAPI, Swagger, or AsyncAPI for API documentation. Flower or Arazzo for API workflows.
+The Bump.sh CLI is used to interact with API documentation, hubs and workflows hosted on Bump.sh from your choice of popular API description formats: OpenAPI, Swagger, or AsyncAPI for API documentation. Guides for content-only documentation. Flower or Arazzo for API workflows (MCP servers).
 
-Using [OpenAPI](https://github.com/OAI/OpenAPI-Specification) (v3.x and v2.0) or [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) (2.x or 3.x), you can do any of the following:
+Using [OpenAPI](https://github.com/OAI/OpenAPI-Specification) (v3.x and v2.0) or [AsyncAPI](https://www.asyncapi.com/docs/reference/specification/latest) (2.x or 3.x), or [Guides](https://docs.bump.sh/guides/) specification, you can do any of the following:
 
-- Validate an API document before publishing to your documentation.
-- [Publish an API document](#the-deploy-command) to your Bump.sh documentation or hubs.
+- Validate a definition before publishing to your documentation.
+- [Publish a definition](#the-deploy-command) to your Bump.sh documentation or hubs.
 - [Compare two API documents](#the-diff-command) to generate a human-readable diff from your API definition.
 Under the hood, it uses the workspace API of [developers.bump.sh](https://developers.bump.sh/doc/workspace/). And is built with the [`oclif`](https://oclif.io) framework in Typescript.
 
@@ -145,7 +145,7 @@ bump deploy path/to/api-document.yml --doc my-documentation --token $DOC_TOKEN -
 
 #### Deploy a folder all at once
 
-If you already have a hub in your [Bump.sh](https://bump.sh) account, you can automatically create documentation and deploy it into that hub by publishing a whole directory containing multiple API documents in a single command:
+If you already have a hub in your [Bump.sh](https://bump.sh) account, you can automatically create documentation and deploy it into that hub by publishing a whole directory containing multiple definitions (API references or Content-only guides) in a single command:
 
 ```shell
 bump deploy dir/path/to/apis/ --auto-create --hub my-hub --token $HUB_TOKEN
@@ -175,7 +175,7 @@ In order to deploy the 3 services API definition files from this folder (`privat
 bump deploy path/to/apis/ --hub my-hub --filename-pattern '*-api-{slug}-service'
 ```
 
-#### Validate an API document
+#### Validate a definition
 
 Simulate your API document's deployment to ensure it is valid by adding the `--dry-run` flag to the `deploy` command. It is handy in a Continuous Integration environment running a test deployment outside your main branch:
 

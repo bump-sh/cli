@@ -33,11 +33,12 @@ ${chalk.dim('$ bump deploy FILE --doc <doc_slug> --hub <your_hub_id_or_slug> --t
 `,
     `Deploy a whole directory of ${chalk.underline('API definitions files to a hub')}
 
-${chalk.dim('$ bump deploy DIR --filename-pattern *-{slug}-api --hub <hub_slug> --token <hub_token>')}
-We've found 2 valid API definitions to deploy
+${chalk.dim('$ bump deploy DIR --filename-pattern *-{slug}-definition --hub <hub_slug> --token <hub_token>')}
+We've found 3 valid API definitions to deploy
 └─ DIR
-   └─ source-my-service-api.yml (OpenAPI spec version 3.1.0)
-   └─ source-my-jobs-service-api.yml (AsyncAPI spec version 3.0.0)
+   └─ source-my-service-definition.yml (OpenAPI spec version 3.1.0)
+   └─ source-my-jobs-service-definition.yml (AsyncAPI spec version 3.0.0)
+   └─ source-my-guides-definition.yml (Guides spec version 1.0)
 
 Let's deploy those documentations to your <hub_slug> hub on Bump.sh
 
@@ -46,6 +47,9 @@ Let's deploy a new version to your my-service documentation on Bump.sh... done
 
 * Your new documentation version will soon be ready
 Let's deploy a new version to your my-jobs-service documentation on Bump.sh... done
+
+* Your new documentation version will soon be ready
+Let's deploy a new version to your my-guides documentation on Bump.sh... done
 `,
     `${chalk.underline('Validate a new documentation version')} before deploying it
 
