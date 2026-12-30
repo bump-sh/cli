@@ -160,9 +160,13 @@ export class Overlay {
         const targetObject = parent[property_or_index]
 
         if (typeof targetObject === 'object' && typeof update === 'object') {
+          // Empty-array updates must replace the target (e.g. clear $.servers).
+          // Non-empty array updates still append, matching prior deep-merge behavior.
           parent[property_or_index] =
             Array.isArray(targetObject) && Array.isArray(update)
-              ? [...targetObject, ...update]
+              ? update.length === 0
+                ? []
+                : [...targetObject, ...update]
               : this.mergeWithEnumDedup(targetObject as JSONSchema4Object, update as JSONSchema4Object)
         } else {
           parent[property_or_index] = update
