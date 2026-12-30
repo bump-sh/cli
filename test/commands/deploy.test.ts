@@ -211,6 +211,15 @@ describe('deploy subcommand', () => {
         'Your bump documentation...has received a new deployment which will soon be ready at:\nhttp://localhost/doc/1',
       )
     })
+
+    it('warns without failing when no file matches the filename pattern', async () => {
+      const {error, stderr} = await runCommand(
+        ['deploy', 'examples/valid/', '--hub', 'my-hub', '--filename-pattern', 'no-match-{slug}'].join(' '),
+      )
+      /* eslint-disable-next-line @typescript-eslint/no-unused-expressions */
+      expect(error).to.be.undefined
+      expect(stderr).to.contain('Warning: No documentation found in examples/valid/')
+    })
   })
 
   describe('Successful runs with a URL', () => {
